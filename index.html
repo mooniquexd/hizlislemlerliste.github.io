@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mert Danışmanlık | Profesyonel Araç Muayene ve Vize Destek Hizmetleri</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Kurumsal Renk Paleti ve Değişkenler */
+        :root {
+            --primary: #dc2626;         /* Canlı Kurumsal Kırmızı */
+            --primary-dark: #b91c1c;    /* Koyu Kırmızı */
+            --secondary: #0f172a;      /* Gece Mavisi / Slate 900 */
+            --secondary-light: #1e293b;/* Slate 800 */
+            --accent: #38bdf8;         /* Canlı Mavi Aksan */
+            --bg-light: #f8fafc;       /* Yumuşak Gri Arka Plan */
+            --text-main: #334155;      /* Ana Metin Rengi */
+            --text-muted: #64748b;     /* Yardımcı Metin Rengi */
+        }
+
+        /* Temel Sıfırlamalar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---------------------------------------------------
+           SADECE MOBİL ERİŞİM KONTROLÜ (Masaüstü Engelleyici)
+        --------------------------------------------------- */
+        #desktop-blocker {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, var(--secondary-light) 0%, var(--secondary) 100%);
+            z-index: 100000;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .phone-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .phone-wrapper i {
+            font-size: 6rem;
+            color: var(--accent);
+        }
+
+        .phone-wrapper .qr-icon {
+            position: absolute;
+            bottom: 10px; right: -10px;
+            font-size: 2.5rem;
+            color: var(--primary);
+            background: white;
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        #desktop-blocker h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            background: linear-gradient(45deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #desktop-blocker p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .badge-pc {
+            background: rgba(220, 38, 38, 0.2);
+            border: 1px solid var(--primary);
+            color: #fca5a5;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* 769px ve üzeri ekranlarda ana siteyi tamamen uçur, uyarıyı göster */
+        @media (min-width: 769px) {
+            #mobile-app-structure { display: none !important; }
+            #desktop-blocker { display: flex; }
+            body { overflow: hidden; background: var(--secondary); }
+        }
+
+        /* ---------------------------------------------------
+           MOBİL UYGULAMA YAPISI & TASARIMI
+        --------------------------------------------------- */
+        #mobile-app-structure {
+            display: block;
+            padding-bottom: 90px; /* Alttaki sticky alan için emniyet payı */
+        }
+
+        /* Animasyon Tanımlamaları */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .animate-up {
+            animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Üst Header Alanı */
+        header {
+            background-color: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0; z-index: 2000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo .logo-box {
+            background: var(--primary);
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo h1 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-logo span {
+            color: var(--accent);
+        }
+
+        /* Hero Kapak Bölümü */
+        .hero-viewport {
+            position: relative;
+            height: 65vh;
+            background: url('https://images.unsplash.com/photo-1617886322168-72b886573c3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .hero-shade {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, var(--secondary) 15%, rgba(15, 23, 42, 0.6) 60%, rgba(0,0,0,0.2) 100%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 10;
+            color: white;
+            padding: 30px 24px;
+            width: 100%;
+        }
+
+        .hero-inner .alert-badge {
+            background: rgba(234, 179, 8, 0.15);
+            border: 1px solid #eab308;
+            color: #fef08a;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .hero-inner h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .hero-inner p {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        /* Ortak Bölüm Stilleri */
+        section {
+            padding: 55px 24px;
+        }
+
+        .section-headline {
+            margin-bottom: 35px;
+        }
+
+        .section-headline h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--secondary);
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+
+        .section-headline p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .section-headline .divider {
+            width: 60px; height: 4px;
+            background: var(--primary);
+            margin-top: 12px;
+            border-radius: 2px;
+        }
+
+        /* BÖLÜM 1: ARAÇ MUAYENENİN ÖNEMİ */
+        .importance-bg {
+            background: white;
+        }
+
+        .editorial-block {
+            margin-bottom: 25px;
+        }
+
+        .editorial-block h4 {
+            font-size: 1.15rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .editorial-block h4 i {
+            color: var(--primary);
+        }
+
+        .editorial-block p {
+            font-size: 0.98rem;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* BÖLÜM 2: HİZMETLERİMİZ (Gelişmiş Kartlar) */
+        .services-bg {
+            background: #f1f5f9;
+        }
+
+        .premium-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .premium-card:active {
+            transform: scale(0.98);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .card-meta .icon-holder {
+            width: 52px; height: 52px;
+            background: rgba(220, 38, 38, 0.08);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .card-meta .status-tag {
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .premium-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .premium-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .premium-card .bullet-details {
+            list-style: none;
+            border-top: 1px dashed #e2e2e2;
+            padding-top: 12px;
+        }
+
+        .premium-card .bullet-details li {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .premium-card .bullet-details li i {
+            color: #22c55e;
+            font-size: 0.9rem;
+        }
+
+        /* BÖLÜM 3: SIKÇA SORULAN SORULAR (Akordeon) */
+        .faq-bg {
+            background: white;
+        }
+
+        /* Native HTML Details & Summary Yapısı */
+        details {
+            background: var(--bg-light);
+            border-radius: 12px;
+            margin-bottom: 14px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        details[open] {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        summary {
+            padding: 18px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--secondary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            padding: 0 18px 18px 18px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(226, 232, 240, 0.5);
+            background: white;
+        }
+
+        /* BÖLÜM 4: ŞUBEMİZ VE GOOGLE MAPS ENTEGRASYONU */
+        .maps-bg {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .maps-bg .section-headline h3 {
+            color: white;
+        }
+
+        .maps-bg .section-headline p {
+            color: #94a3b8;
+        }
+
+        .branch-info-box {
+            background: var(--secondary-light);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .branch-info-box h4 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .branch-details {
+            list-style: none;
+        }
+
+        .branch-details li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .branch-details li i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-top: 3px;
+        }
+
+        /* Harita Konteyneri */
+        .map-wrapper {
+            width: 100%;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 3px solid var(--secondary-light);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* BÖLÜM 5: GİZLİLİK POLİTİKASI (Hukuki Metin Bloğu) */
+        .privacy-bg {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .privacy-scrollable {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            height: 250px;
+            overflow-y: scroll;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        .privacy-scrollable h5 {
+            font-size: 0.95rem;
+            color: var(--secondary);
+            margin: 15px 0 5px 0;
+            font-weight: 700;
+        }
+
+        /* Alt Bilgi */
+        footer {
+            background: #090d16;
+            color: #64748b;
+            padding: 35px 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.02);
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* ---------------------------------------------------
+           SABİT AKSİYON BUTONLARI (Sticky Footer Mobile)
+        --------------------------------------------------- */
+        .action-dock {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.12);
+            display: flex;
+            padding: 12px 16px;
+            gap: 12px;
+            z-index: 9999;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .dock-btn {
+            flex: 1;
+            border-radius: 14px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+        }
+
+        .dock-btn-phone {
+            background: var(--primary);
+            animation: pulse-glow 2s infinite;
+        }
+
+        .dock-btn-phone:active {
+            background: var(--primary-dark);
+        }
+
+        .dock-btn-whatsapp {
+            background: #25D366;
+        }
+
+        .dock-btn-whatsapp:active {
+            background: #1ebe57;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="desktop-blocker">
+        <div class="phone-wrapper">
+            <i class="fa-solid fa-mobile-vibrating"></i>
+            <i class="fa-solid fa-qrcode qr-icon"></i>
+        </div>
+        <h1>Sadece Mobil Cihaz Erişimi</h1>
+        <p>Mert Danışmanlık akıllı işlem paneli ve simülasyon algoritmaları, mobil arayüz standartlarına tam uyumlu olarak tasarlanmıştır. Lütfen telefonunuzun kamerasından QR kodu okutarak ya da mobil tarayıcınızdan giriş sağlayınız.</p>
+        <span class="badge-pc"><i class="fa-solid fa-display"></i> Masaüstü Girişi Geçici Olarak Kilitlenmiştir</span>
+    </div>
+
+
+    <div id="mobile-app-structure">
+        
+        <header>
+            <div class="brand-logo">
+                <div class="logo-box">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <h1>Mert <span>Danışmanlık</span></h1>
+            </div>
+            <a href="tel:+905555555555" style="color: white; font-size: 1.3rem;">
+                <i class="fa-solid fa-headset"></i>
+            </a>
+        </header>
+
+        <div class="hero-viewport">
+            <div class="hero-shade"></div>
+            <div class="hero-inner animate-up">
+                <div class="alert-badge">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Yeni Yönetmelik Uyarı Entegrasyonu
+                </div>
+                <h2>Kusursuz Hazırlık, Tek Seferde Geçiş!</h2>
+                <p>Mert Danışmanlık ile aracınızın yasal muayene süreçlerindeki tüm riskleri sıfıra indirin. Zamanınız sizde kalsın.</p>
+            </div>
+        </div>
+
+        <section class="importance-bg" id="onem-bölümü">
+            <div class="section-headline">
+                <h3>Araç Muayenesinin Önemi</h3>
+                <p>Yasal zorunluluğun ötesinde, can ve mal güvenliğiniz için hayati detaylar.</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="editorial-block">
+                <h4><i class="fa-solid fa-shield-halved"></i> Can ve Trafik Güvenliği</h4>
+                <p>Araç muayenesi, trafikte seyreden her bir motorlu taşıtın fren sistemi, ön takım mekanizmaları, aydınlatma grupları ve lastik derinlikleri gibi doğrudan can güvenliğini ilgilendiren aksamların kusursuz çalışmasını garanti altına alır. Mert Danışmanlık olarak, teknik ekibimizle bu parametreleri resmi standartlarda analiz ederek sizi ve sevdiklerinizi güvenceye alıyoruz.</p>
+            </div>
+
+            <div class="editorial-block">
+                <h4><i class="fa-solid fa-leaf"></i> Çevre Koruma ve Emisyon Dengesi</h4>
+                <p>Egzoz emisyon standartları, havanın korunmasında kritik rol oynar. Muayene esnasında emisyon değerleri yasal sınırın dışında kalan araçlar ağır kusurlu sayılarak süreçten elenir. Erken teşhis algoritmalarımız sayesinde karbon salınım problemlerini önceden tespit ediyor, çevreye ve bütçenize zarar gelmesini engelliyoruz.</p>
+            </div>
+
+            <div class="editorial-block">
+                <h4><i class="fa-solid fa-coins"></i> Maddi Değer Koruma ve Ceza Önleme</h4>
+                <p>Muayenesi geciken araçlara uygulanan aylık %5 gecikme faizleri ve trafik kontrollerinde karşılaşacağınız yüksek para cezaları, işletme maliyetlerinizi katlar. Düzenli muayene kontrolü, aracınızın ikinci el piyasasındaki kurumsal ekspertiz değerini en üst düzeyde muhafaza etmesini sağlar.</p>
+            </div>
+        </section>
+
+        <section class="services-bg" id="hizmetler-bölümü">
+            <div class="section-headline">
+                <h3>Gelişmiş Hizmet Yelpazemiz</h3>
+                <p>Süreci baştan sona yöneten profesyonel VIP çözümler.</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="premium-card">
+                <div class="card-meta">
+                    <div class="icon-holder"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <span class="status-tag">Tam Kapsam</span>
+                </div>
+                <h4>İstasyon Öncesi Tam Check-Up</h4>
+                <p>Aracınızın resmi muayene istasyonlarında kalmasına neden olabilecek 120+ nokta mekanik ve elektronik kusur simülasyonunu yapıyoruz.</p>
+                <ul class="bullet-details">
+                    <li><i class="fa-solid fa-check"></i> Fren hortumları ve hidrolik kaçak analizi</li>
+                    <li><i class="fa-solid fa-check"></i> Şasi numarası ve ruhsat bilgisi eşleşme kontrolü</li>
+                    <li><i class="fa-solid fa-check"></i> Yangın tüpü, ilk yardım çantası eksiklik tamamlanması</li>
+                </ul>
+            </div>
+
+            <div class="premium-card">
+                <div class="card-meta">
+                    <div class="icon-holder"><i class="fa-solid fa-calendar-days"></i></div>
+                    <span class="status-tag">Yıldırım Hızı</span>
+                </div>
+                <h4>Akıllı Randevu ve Borç Optimizasyonu</h4>
+                <p>Sistemdeki yoğunluk analiz edilerek en yakın lokasyondaki istasyona adınıza VIP randevu kaydı oluşturulur ve bloke borçlar temizlenir.</p>
+                <ul class="bullet-details">
+                    <li><i class="fa-solid fa-check"></i> Vergi dairesi, MTV ve trafik cezalarının sorgulanması</li>
+                    <li><i class="fa-solid fa-check"></i> HGS / OGS kaçak geçiş ihlallerinin temizlenmesi</li>
+                    <li><i class="fa-solid fa-check"></i> En uygun tarihli randevunun 10 dk içinde iletilmesi</li>
+                </ul>
+            </div>
+
+            <div class="premium-card">
+                <div class="card-meta">
+                    <div class="icon-holder"><i class="fa-solid fa-user-tie"></i></div>
+                    <span class="status-tag">VIP Concierge</span>
+                </div>
+                <h4>Vale Destekli Süreç Yönetimi</h4>
+                <p>Zamanı olmayan müşterilerimiz için aracınızı adresinizden teslim alıyor, tüm muayene süreçlerini sizin yerinize tamamlayıp teslim ediyoruz.</p>
+                <ul class="bullet-details">
+                    <li><i class="fa-solid fa-check"></i> Tam kapsamlı kurumsal sigorta koruması</li>
+                    <li><i class="fa-solid fa-check"></i> Süreç boyunca anlık SMS ve konum bilgilendirmesi</li>
+                    <li><i class="fa-solid fa-check"></i> İstasyonda sıra beklemeden hızlı geçiş entegrasyonu</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="faq-bg" id="sss-bölümü">
+            <div class="section-headline">
+                <h3>Sıkça Sorulan Sorular</h3>
+                <p>Müşterilerimizin aklına takılan tüm hukuki ve teknik yanıtlar.</p>
+                <div class="divider"></div>
+            </div>
+
+            <details>
+                <summary>Muayene tarihi geçerse cezai yaptırımı ne kadardır?</summary>
+                <div class="faq-answer">
+                    <p>Muayene süresi geçirilen her ay için yasal olarak muayene ücretine %5 oranında gecikme faizi eklenmektedir. Ayrıca trafikte muayenesiz yakalanma durumunda yüksek para cezası uygulanmakta ve aracınız trafikten men edilme riskiyle karşı karşıya kalmaktadır.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Aracımda vergi veya ceza borcu varken muayene yapılabilir mi?</summary>
+                <div class="faq-answer">
+                    <p>Hayır, resmi sistemlerde aracınıza ait herhangi bir Motorlu Taşıtlar Vergisi (MTV), trafik cezası veya OGS/HGS köprü geçiş borcu bulunması durumunda muayene randevusu onaylanmaz, onaylansa dahi istasyonda işlem başlatılmaz. Danışmanlığımız kapsamında bu borçları önceden sıfırlıyoruz.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Ağır kusur olarak nitelendirilen ana unsurlar nelerdir?</summary>
+                <div class="faq-answer">
+                    <p>Fren sistemindeki dengesizlikler, lastik diş derinliğinin 1.6 mm altına düşmesi, emniyet kemerlerinin çalışmaması, şasi numarasının okunamayacak şekilde deforme olması veya ruhsattaki bilgilerle uyuşmaması en yaygın ağır kusurlardır ve doğrudan kalma sebebidir.</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>Muayeneden kalan araç için tekrar ne zaman başvuru yapılmalıdır?</summary>
+                <div class="faq-answer">
+                    <p>Muayeneden kalan araçlara kusurlarını gidermeleri için yasal olarak 1 ay (30 gün) süre tanınır. Bu süre zarfında aynı istasyonda veya aynı ildeki diğer yetkili istasyonlarda ücretsiz olarak "Muayene Tekrarı" hakkınızı kullanabilirsiniz.</p>
+                </div>
+            </details>
+        </section>
+
+        <section class="maps-bg" id="konum-bölümü">
+            <div class="section-headline">
+                <h3>Bursa Bölge Müdürlüğümüz</h3>
+                <p>İşlemlerinizi yüz yüze gerçekleştirmek ve kahvemizi içmek için şubemize bekleriz.</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="branch-info-box">
+                <h4>Mert Danışmanlık - Bursa Şubesi</h4>
+                <ul class="branch-details">
+                    <li><i class="fa-solid fa-location-dot"></i> Odunluk Mahallesi, Akademi Caddesi, No:14, Z Plaza Kat:3, Nilüfer / Bursa</li>
+                    <li><i class="fa-solid fa-phone"></i> +90 (555) 555 55 55</li>
+                    <li><i class="fa-solid fa-envelope"></i> bursa@mertdanismanlik.com</li>
+                    <li><i class="fa-solid fa-clock"></i> Hafta İçi: 08:30 - 18:30 | Cumartesi: 09:00 - 15:00</li>
+                </ul>
+            </div>
+
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3047.8821035544837!2d28.99543167657155!3d40.2005470681347!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14ca16ec0cd3cd8d%3A0xfa9dc74ea8db2778!2sOdunluk%2C%20Nil%C3%BCfer%2FBursa!5e0!3m2!1str!2str!4v1710000000000!5m2!1str!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <section class="privacy-bg" id="gizlilik-bölümü">
+            <div class="section-headline">
+                <h3>Gizlilik Politikası ve KVKK</h3>
+                <p>Kişisel verileriniz ve araç bilgileriniz yasal mevzuata uygun olarak korunmaktadır.</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="privacy-scrollable">
+                <p><strong>MERT DANIŞMANLIK GİZLİLİK VE VERİ GÜVENLİĞİ BİLDİRİMİ</strong></p>
+                <p>İşbu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, web sitemizi ve mobil danışmanlık panellerimizi kullanan sürücülerin ve araç sahiplerinin kişisel verilerinin toplanması, işlenmesi ve güvenliğinin sağlanmasına ilişkin usul ve esasları belirlemek amacıyla Mert Danışmanlık tarafından hazırlanmıştır.</p>
+                
+                <h5>1. Toplanan Veriler ve Amacı</h5>
+                <p>Hizmet kalitemizin sürdürülebilmesi, resmi muayene randevularının adınıza tescil edilebilmesi ve araç borç durumlarının sorgulanabilmesi adına; adınız, soyadınız, T.C. kimlik numaranız, telefon numaranız, araç plaka kodu ve ruhsat seri numarası bilgileri geçici olarak işleme tabi tutulmaktadır. Bu veriler sadece yasal sorgulama kanalları çerçevesinde kullanılır ve kesinlikle üçüncü taraf reklam şirketleriyle paylaşılmaz.</p>
+                
+                <h5>2. Veri Güvenliği Önlemleri</h5>
+                <p>Mert Danışmanlık, verilerinizin yetkisiz kişilerin eline geçmesini engellemek amacıyla sunucu düzeyinde 256-bit SSL şifreleme protokolleri, donanımsal güvenlik duvarları ve periyodik siber sızma testleri uygulamaktadır. Telefon görüşmeleriniz ve ilettiğiniz belgeler sistemimizde şifreli veri blokları olarak saklanır.</p>
+                
+                <h5>3. Çerez (Cookie) Politikası</h5>
+                <p>Mobil web platformumuz, kullanıcı deneyimini optimize etmek, arama motoru optimizasyon bütçelerini yönetmek ve mobil cihaz optimizasyonunu doğrulamak adına zorunlu çerezler kullanmaktadır. Bu çerezler cihazınızda kalıcı veri depolamaz.</p>
+                
+                <h5>4. Kullanıcı Hakları</h5>
+                <p>KVKK'nın 11. maddesi uyarınca dilediğiniz an şirketimize başvurarak adınıza işlenen verilerin silinmesini, güncellenmesini veya işlenip işlenmediğine dair detaylı rapor sunulmasını talep etme hakkınız saklıdır.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Mert Danışmanlık - Tüm Hakları Saklıdır.</p>
+            <p style="color: #475569; font-size: 0.75rem;">Mert Danışmanlık, araç muayene süreçlerini kolaylaştıran özel bir danışmanlık acentesidir. Resmi muayene istasyonları veya bakanlıklarla organik/hukuki bir bağı bulunmamaktadır.</p>
+        </footer>
+
+        <div class="action-dock">
+            <a href="tel:+905555555555" class="dock-btn dock-btn-phone">
+                <i class="fa-solid fa-phone-flip"></i> Hemen Ara
+            </a>
+            <a href="https://wa.me/905555555555?text=Merhaba%20Mert%20Dan%C4%B1%C5%9Fmanl%C4%B1k%2C%20Bursa%20%C5%9Fubenizden%20ara%C3%A7%20muayene%20hizmeti%20almak%20istiyorum." target="_blank" class="dock-btn dock-btn-whatsapp">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> WhatsApp
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
